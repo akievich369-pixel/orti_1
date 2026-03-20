@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Otello Quiz — Green Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            --hover-gradient: linear-gradient(135deg, #27ae60 0%, #1e8449 100%);
+            --bg-gradient: linear-gradient(180deg, #e8f5e9 0%, #c8e6c9 100%);
+            --card-bg: #ffffff;
+            --text-main: #1b5e20;
+            --text-light: #4caf50;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: var(--text-main);
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 35px;
+            font-size: 24px;
+        }
+
+        .question-block {
+            margin-bottom: 30px;
+        }
+
+        .question-text {
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            display: block;
+            color: #2d3436;
+        }
+
+        .options {
+            display: flex;
+            gap: 15px;
+        }
+
+        input[type="radio"] { display: none; }
+
+        label {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            border: 2px solid #e0e0e0;
+            border-radius: 16px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: #fff;
+            color: #636e72;
+        }
+
+        /* Анимация кнопок выбора */
+        label:hover {
+            border-color: #2ecc71;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.2);
+        }
+
+        input[type="radio"]:checked + label {
+            background: var(--primary-gradient);
+            color: white;
+            border-color: transparent;
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(39, 174, 96, 0.3);
+        }
+
+        /* Главная кнопка с градиентом и пульсацией */
+        .btn-submit {
+            width: 100%;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 18px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(46, 204, 113, 0.2);
+        }
+
+        .btn-submit:hover {
+            background: var(--hover-gradient);
+            box-shadow: 0 12px 25px rgba(39, 174, 96, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .btn-submit:active {
+            transform: scale(0.97);
+        }
+
+        #successMessage {
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .success-circle {
+            width: 70px;
+            height: 70px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 30px;
+            box-shadow: 0 10px 20px rgba(46, 204, 113, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="quizContent">
+        <h2>Как ты думаешь, можем мы: </h2>
+        <form id="otelloForm">
+            <div class="question-block">
+                <span class="question-text">Через ЛК Отелло подключить отель, если он находится в Абхазии, у него есть карточка на 2ГИС, и ЮЛ зарегистрировано в РФ</b>?</span>
+                <div class="options">
+                    <input type="radio" name="q1" id="q1_yes" value="Да" required>
+                    <label for="q1_yes">Да</label>
+                    <input type="radio" name="q1" id="q1_no" value="Нет">
+                    <label for="q1_no">Нет</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <span class="question-text">Через РК подключить апарты, если они находятся в Тайланде, а ЮЛ зарегистрировано в РФ</b>?</span>
+                <div class="options">
+                    <input type="radio" name="q2" id="q2_yes" value="Да" required>
+                    <label for="q2_yes">Да</label>
+                    <input type="radio" name="q2" id="q2_no" value="Нет">
+                    <label for="q2_no">Нет</label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submitBtn">Ответить</button>
+        </form>
+    </div>
+
+    <div id="successMessage">
+        <div class="success-circle">✓</div>
+        <h3 style="color: var(--text-main); margin-bottom: 10px;">Готово!</h3>
+        <p style="color: #636e72; font-size: 14px;">Спасибо за ответ 💚</p>
+    </div>
+</div>
+
+<script>
+    // СЮДА ВСТАВЬТЕ ВАШУ ССЫЛКУ ИЗ GOOGLE SCRIPTS
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbxjuv_-VJjsPFC5tXa4oyisLkDjVWG5ZS7ZxHb-hmCANUU7SLFmr1fHTFIqabg3rpZN/exec'; 
+    
+    const form = document.getElementById('otelloForm');
+    const btn = document.getElementById('submitBtn');
+    const quizContent = document.getElementById('quizContent');
+    const successMessage = document.getElementById('successMessage');
+
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        btn.disabled = true;
+        btn.innerText = 'Синхронизация...';
+
+        fetch(scriptURL, { 
+            method: 'POST', 
+            mode: 'no-cors', 
+            body: new FormData(form)
+        })
+        .then(() => {
+            quizContent.style.display = 'none';
+            successMessage.style.display = 'block';
+        })
+        .catch(error => {
+            alert('Ошибка доступа. Проверьте ссылку скрипта.');
+            btn.disabled = false;
+            btn.innerText = 'Отправить данные';
+        });
+    });
+</script>
+
+</body>
+</html>
